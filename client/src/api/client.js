@@ -64,7 +64,13 @@ export async function apiFetch(path, options = {}, _retried = false) {
   const data = contentType.includes('application/json') ? await res.json() : await res.text();
 
   if (!res.ok) {
-    const err = new Error(data?.message || 'Something went wrong');
+    const isNonJson = !contentType.includes('application/json');
+    const message =
+      data?.message ||
+      (isNonJson
+        ? 'Cannot reach the SpendWise backend API. Please ensure the backend server is running and VITE_API_URL is configured.'
+        : 'Something went wrong');
+    const err = new Error(message);
     err.status = res.status;
     err.errors = data?.errors;
     throw err;
