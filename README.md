@@ -85,7 +85,8 @@ npm test
 ## CI/CD Pipeline (GitHub Actions)
 
 - **CI (`.github/workflows/ci.yml`)**: Runs on every push and PR to `main`. Validates the Prisma schema, runs server unit tests (`npm test`), and builds the Vite frontend (`npm run build`).
-- **CD (`.github/workflows/deploy.yml`)**: Runs automatically after `CI` succeeds on `main` (or manually via `workflow_dispatch`).
+- **GitHub Pages (`.github/workflows/pages.yml`)**: Automatically builds `client/` with `VITE_BASE_PATH=/SpendWise/` and deploys the static frontend to GitHub Pages (`https://jeevanhs06.github.io/SpendWise/`). Enable **Settings → Pages → Source: GitHub Actions** in your repo.
+- **CD (`.github/workflows/deploy.yml`)**: Runs automatically after `CI` succeeds on `main` (or manually via `workflow_dispatch`) to deploy the backend to Render and optionally frontend to Vercel.
   - Configure these **GitHub Repository Secrets** under *Settings → Secrets and variables → Actions*:
     - `RENDER_DEPLOY_HOOK_URL` — Render deploy hook URL for `spendwise-api` (configured via `render.yaml`)
     - `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` — Vercel deployment credentials
