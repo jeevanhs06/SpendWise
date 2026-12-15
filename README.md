@@ -81,3 +81,12 @@ npm test
 1. Set root directory to `client`.
 2. Build command: `npm run build`, output directory: `dist`.
 3. Set `VITE_API_URL=https://your-backend.onrender.com/api`.
+
+## CI/CD Pipeline (GitHub Actions)
+
+- **CI (`.github/workflows/ci.yml`)**: Runs on every push and PR to `main`. Validates the Prisma schema, runs server unit tests (`npm test`), and builds the Vite frontend (`npm run build`).
+- **CD (`.github/workflows/deploy.yml`)**: Runs automatically after `CI` succeeds on `main` (or manually via `workflow_dispatch`).
+  - Configure these **GitHub Repository Secrets** under *Settings → Secrets and variables → Actions*:
+    - `RENDER_DEPLOY_HOOK_URL` — Render deploy hook URL for `spendwise-api` (configured via `render.yaml`)
+    - `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` — Vercel deployment credentials
+    - `VITE_API_URL` — Deployed backend API URL (e.g. `https://spendwise-api.onrender.com/api`)
