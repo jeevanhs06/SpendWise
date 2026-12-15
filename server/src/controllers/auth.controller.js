@@ -21,7 +21,7 @@ export async function register(req, res, next) {
     setAuthCookies(res, result.accessToken, result.refreshToken, false);
     res.status(201).json({
       success: true,
-      data: { user: result.user },
+      data: { user: result.user, accessToken: result.accessToken },
     });
   } catch (err) {
     next(err);
@@ -34,7 +34,7 @@ export async function login(req, res, next) {
     setAuthCookies(res, result.accessToken, result.refreshToken, result.rememberMe);
     res.json({
       success: true,
-      data: { user: result.user },
+      data: { user: result.user, accessToken: result.accessToken },
     });
   } catch (err) {
     next(err);
@@ -48,7 +48,7 @@ export async function refresh(req, res, next) {
     setAuthCookies(res, result.accessToken, result.refreshToken, result.rememberMe);
     res.json({
       success: true,
-      data: { user: result.user },
+      data: { user: result.user, accessToken: result.accessToken },
     });
   } catch (err) {
     next(err);

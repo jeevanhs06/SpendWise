@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Download, Printer } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, downloadFile } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { formatCurrency } from '../utils/currency';
@@ -55,7 +55,11 @@ export default function ReportsPage() {
           />
           <button
             type="button"
-            onClick={() => window.open(`/api/reports/monthly/csv?month=${month}`, '_blank')}
+            onClick={() =>
+              downloadFile(`/reports/monthly/csv?month=${month}`, `spendwise-report-${month}.csv`).catch(
+                (err) => toast.error(err.message || 'Export failed')
+              )
+            }
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
           >
             <Download className="h-4 w-4" />

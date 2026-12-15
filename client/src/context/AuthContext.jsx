@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiFetch } from '../api/client';
+import { apiFetch, setAccessToken } from '../api/client';
 
 const AuthContext = createContext(null);
 
@@ -27,6 +27,7 @@ export function AuthProvider({ children }) {
       method: 'POST',
       body: credentials,
     });
+    if (res.data.accessToken) setAccessToken(res.data.accessToken);
     setUser(res.data.user);
     return res.data.user;
   };
@@ -36,6 +37,7 @@ export function AuthProvider({ children }) {
       method: 'POST',
       body: payload,
     });
+    if (res.data.accessToken) setAccessToken(res.data.accessToken);
     setUser(res.data.user);
     return res.data.user;
   };
@@ -44,6 +46,7 @@ export function AuthProvider({ children }) {
     try {
       await apiFetch('/auth/logout', { method: 'POST' });
     } finally {
+      setAccessToken(null);
       setUser(null);
     }
   };

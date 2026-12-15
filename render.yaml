@@ -3,7 +3,7 @@ services:
     name: spendwise-api
     runtime: node
     rootDir: server
-    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy
+    buildCommand: npm ci && node -e "const fs=require('fs');let s=fs.readFileSync('prisma/schema.prisma','utf8').replace('provider = \"sqlite\"','provider = \"postgresql\"');fs.writeFileSync('prisma/schema.prisma',s);" && npx prisma generate && npx prisma db push
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:

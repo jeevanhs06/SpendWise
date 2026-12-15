@@ -16,16 +16,33 @@ import transactionRoutes from './routes/transaction.routes.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
+
+  const allowedOrigins = (env.CLIENT_URL || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 
   app.use(helmet());
   app.use(
     cors({
-      origin: env.CLIENT_URL,
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/+$/, '');
+        if (allowedOrigins.includes(normalized) || allowedOrigins.includes('*')) {
+          return callback(null, true);
+        }
+        return callback(new Error(`CORS blocked for origin: ${origin}`));
+      },
       credentials: true,
     })
   );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
+
+  app.get('/', (_req, res) => {
+    res.json({ success: true, service: 'SpendWise API', health: '/api/health' });
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ success: true, status: 'ok', timestamp: new Date().toISOString() });

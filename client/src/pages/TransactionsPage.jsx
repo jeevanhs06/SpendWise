@@ -9,7 +9,7 @@ import {
   ChevronRight,
   ArrowUpDown,
 } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, downloadFile } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { formatCurrency } from '../utils/currency';
@@ -100,12 +100,16 @@ export default function TransactionsPage() {
     }
   };
 
-  const handleExportCsv = () => {
+  const handleExportCsv = async () => {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([k, v]) => {
       if (v !== '' && k !== 'page') params.set(k, String(v));
     });
-    window.open(`/api/transactions/export?${params.toString()}`, '_blank');
+    try {
+      await downloadFile(`/transactions/export?${params.toString()}`, 'spendwise-transactions.csv');
+    } catch (err) {
+      toast.error(err.message || 'Export failed');
+    }
   };
 
   return (
